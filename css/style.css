@@ -653,6 +653,12 @@ img {
   color: var(--white);
 }
 
+.product-price__was {
+  opacity: 0.55;
+  font-weight: 400;
+  margin-right: 0.35em;
+}
+
 .product-card .btn {
   width: 100%;
 }
