@@ -1,482 +1,383 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="sk">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="REDOX BITE by ZEOZOE — Funkčná redoxná tyčinka so záporným ORP pre prirodzenú bunkovú energiu a podporu trávenia. Berry Digest. Vyrobené na Slovensku." data-i18n-content="metaDesc">
-  <link rel="canonical" href="https://redoxbite.com/">
-  <meta property="og:url" content="https://redoxbite.com/">
-  <title data-i18n="pageTitle">Redox Bite | by ZEOZOE</title>
-  <link rel="icon" href="assets/logo-red.png" type="image/png">
+  <title>Redox Bite | redoxbite.com</title>
+  <meta name="description" content="Funkčná redoxná tyčinka so záporným ORP –30 mV. Berry Digest pre reštart trávenia.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700|Oswald:700&subset=latin,latin-ext&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=42">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1">
 </head>
 <body>
-  <canvas id="particles" aria-hidden="true"></canvas>
+  <canvas class="bg-canvas" id="bgCanvas" aria-hidden="true"></canvas>
 
   <header class="site-header">
-    <a href="#" class="brand">
-      <img src="assets/logo-red.png" alt="Redox Bite logo" width="42" height="42">
-      <span class="brand-text">
-        <span class="brand-redox">REDOX</span>
-        <span class="brand-bite">BITE</span>
+    <a class="brand" href="#top" aria-label="Redox Bite domov">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__text">
+        <span class="brand__name">REDOX</span>
+        <span class="brand__accent">BITE</span>
       </span>
     </a>
-    <div class="header-right">
-      <nav class="site-nav">
-        <a href="#about" data-i18n="navAbout">O nás</a>
-        <a href="#products" data-i18n="navShop">Obchod</a>
-        <a href="#benefits" data-i18n="navBenefits">Benefity</a>
-        <a href="#ingredients" data-i18n="navIngredients">Zloženie</a>
-        <a href="#contact" data-i18n="navContact">Kontakt</a>
-      </nav>
-      <button class="lang-toggle" type="button" id="langToggle" aria-label="Switch to English">
-        <svg class="lang-toggle__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M3 12h18M12 3c2.8 2.4 4.2 5.4 4.2 9s-1.4 6.6-4.2 9c-2.8-2.4-4.2-5.4-4.2-9S9.2 5.4 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/>
-        </svg>
-        <span class="lang-toggle__code" id="langCode">EN</span>
-      </button>
-      <button class="nav-toggle" type="button" aria-label="Otvoriť menu" aria-expanded="false" data-i18n-aria="navToggle">
-        <span></span><span></span><span></span>
+    <nav class="nav" id="nav" aria-label="Hlavná navigácia">
+      <a class="nav__link" href="#o-nas" data-i18n="nav.about">O nás</a>
+      <a class="nav__link" href="#obchod" data-i18n="nav.shop">Obchod</a>
+      <a class="nav__link" href="#benefity" data-i18n="nav.benefits">Benefity</a>
+      <a class="nav__link" href="#zlozenie" data-i18n="nav.ingredients">Zloženie</a>
+      <a class="nav__link" href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+    </nav>
+    <div class="header__actions">
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">EN</button>
+      <a class="btn btn--small" href="#obchod" data-i18n="nav.buy">Nakupovať</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
       </button>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-glow"></div>
-      <div class="hero-inner">
-        <div class="hero-logo-stage">
-          <div class="orbit-ring-wrap" aria-hidden="true">
-            <div class="orbit-ring"></div>
-          </div>
-          <div class="hero-logo-wrap">
-            <img src="assets/logo-red.png" alt="Redox Bite" class="hero-logo">
-          </div>
-        </div>
-        <p class="hero-tag">by ZEOZOE</p>
-        <h1>
-          <span class="text-redox">REDOX</span>
-          <span class="text-bite">BITE</span>
+  <main id="top">
+    <section class="hero">
+      <div class="hero__copy reveal">
+        <p class="eyebrow" data-i18n="hero.eyebrow">redoxbite.com</p>
+        <h1 class="hero__title">
+          <span class="hero__title-main">REDOX</span>
+          <span class="hero__title-accent">BITE</span>
         </h1>
-        <p class="hero-sub" data-i18n-html="heroSub">
-          Úplne nový prístup k funkčným potravinám. Vďaka merateľnému zápornému oxidačno-redukčnému potenciálu <span class="orp-badge">[ORP -30mV]</span> podporuje prirodzenú energiu buniek a efektívne trávenie na hĺbkovej úrovni.
+        <p class="hero__lead" data-i18n="hero.lead">
+          Úplne nový prístup k funkčným potravinám. Vďaka merateľnému zápornému oxidačno-redukčnému potenciálu
+          [ORP -30mV] podporuje prirodzenú energiu buniek a efektívne trávenie na hĺbkovej úrovni.
         </p>
-        <div class="hero-actions">
-          <a href="#products" class="btn btn-primary" data-i18n="btnShop">Nakupovať</a>
-          <a href="https://www.zeozoe.sk/kategoria-produktu/vsetko/redox-bite/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer" data-i18n="btnZeozoeShop">Obchod ZEOZOE</a>
+        <div class="hero__cta">
+          <a class="btn" href="#obchod" data-i18n="hero.cta">Nakupovať</a>
+          <a class="btn btn--ghost" href="#o-nas" data-i18n="hero.more">Zistiť viac</a>
         </div>
-        <div class="hero-stats">
-          <div class="stat">
-            <span class="stat-value">–30 mV</span>
-            <span class="stat-label" data-i18n="statOrp">Záporné ORP</span>
-          </div>
-          <div class="stat">
-            <span class="stat-value">0 g</span>
-            <span class="stat-label" data-i18n="statSugar">Pridaný cukor</span>
-          </div>
-          <div class="stat">
-            <span class="stat-value">100%</span>
-            <span class="stat-label" data-i18n="statVegan">Vegánske</span>
-          </div>
+        <ul class="stat-row" aria-label="Kľúčové údaje">
+          <li>
+            <strong>–30 mV</strong>
+            <span data-i18n="stat.orp">Záporné ORP</span>
+          </li>
+          <li>
+            <strong>0 g</strong>
+            <span data-i18n="stat.sugar">Pridaný cukor</span>
+          </li>
+          <li>
+            <strong>100%</strong>
+            <span data-i18n="stat.vegan">Vegánske</span>
+          </li>
+        </ul>
+      </div>
+      <figure class="hero__visual reveal">
+        <img src="assets/berry-digest-dark-cut.png" alt="Redox Bite Berry Digest — 1 tyčinka (40 g)" width="640" height="800">
+        <figcaption>
+          <span data-i18n="hero.cap1">Berry Digest — 1 tyčinka (40 g)</span>
+          <span data-i18n="hero.cap2">Výhodné balenie — 30 tyčiniek</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section section--about" id="o-nas">
+      <div class="section__intro reveal">
+        <p class="eyebrow" data-i18n="about.eyebrow">O produkte</p>
+        <h2 data-i18n="about.title">Funkčná redoxná tyčinka pre reštart trávenia</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p data-i18n="about.p1">
+            REDOX BITE Berry Digest predstavuje úplne novú generáciu funkčných potravín. Spája záporný
+            oxidačno-redukčný potenciál (–30 mV), silu polyfenolov a resveratrolu s múdrosťou Tradičnej čínskej
+            medicíny (TČM) — a vytvára tak revolučný produkt.
+          </p>
+          <p data-i18n="about.p2">
+            Nie je to len tyčinka. Je to kombinácia západnej biochémie a tisícročnej filozofie TČM, ktorá vníma
+            trávenie ako stred tela a zdroj životnej energie Qi.
+          </p>
+          <p data-i18n="about.p3">
+            Tento unikátny produkt spája silu polyfenolov, resveratrolu, prebiotickej vlákniny a kvalitného
+            hrachového proteínu s múdrosťou TČM, čím pomáha vytvárať ideálne podmienky pre zdravšie, ľahšie a
+            vitálnejšie trávenie.
+          </p>
         </div>
+        <aside class="tech-panel reveal">
+          <h3 data-i18n="tech.title">Čo je Redox technológia?</h3>
+          <p data-i18n="tech.p1">
+            ORP (oxidačno-redukčný potenciál) vyjadruje schopnosť látky odovzdávať elektróny — teda energiu.
+            Čím je hodnota nižšia (záporná), tým viac energie môže látka odovzdať.
+          </p>
+          <p data-i18n="tech.p2">
+            Vďaka špeciálnej fotónovej a frekvenčnej úprave majú zložky upravenú štruktúru, ktorú telo dokáže
+            okamžite absorbovať a premeniť na čistú vitalitu a energiu.
+          </p>
+          <p class="tech-panel__note" data-i18n="tech.note">Registrovaná značka ZEOZOE® · Vyrobené na Slovensku</p>
+        </aside>
       </div>
     </section>
 
-    <section class="section section-gallery">
-      <div class="container">
-        <div class="gallery-showcase">
-          <figure class="gallery-item">
-            <img src="assets/berry-digest-single-30mv.jpg?v=2" alt="REDOX BITE Berry Digest — jedna tyčinka" loading="lazy" data-i18n-alt="gallerySingleAlt">
-            <figcaption data-i18n="gallerySingleCap">Berry Digest — 1 tyčinka (40 g)</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <img src="assets/berry-digest-pack-30mv.jpg?v=2" alt="REDOX BITE Berry Digest — výhodné balenie 30 tyčiniek" loading="lazy" data-i18n-alt="galleryPackAlt">
-            <figcaption data-i18n="galleryPackCap">Výhodné balenie — 30 tyčiniek</figcaption>
-          </figure>
-        </div>
+    <section class="section" id="obchod">
+      <div class="section__intro reveal">
+        <p class="eyebrow" data-i18n="shop.eyebrow">Produkty</p>
+        <h2 data-i18n="shop.title">Redox Bite by ZEOZOE</h2>
+        <p class="section__lead" data-i18n="shop.lead">
+          YUMMI CACAO, Berry Digest, LIGHT-UP voda, magnézium, polyfenoly a ďalšie výrobky so záporným ORP.
+        </p>
       </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="container">
-        <p class="section-label" data-i18n="aboutLabel">O produkte</p>
-        <h2 class="section-title" data-i18n-html="aboutTitle">Funkčná redoxná tyčinka pre <span class="highlight">reštart trávenia</span></h2>
-        <div class="about-grid">
-          <div class="about-copy">
-            <p data-i18n="aboutP1">
-              REDOX BITE Berry Digest predstavuje úplne novú generáciu funkčných potravín. Spája záporný oxidačno-redukčný potenciál (–30 mV), silu polyfenolov a resveratrolu s múdrosťou Tradičnej čínskej medicíny (TČM) — a vytvára tak revolučný produkt.
-            </p>
-            <p data-i18n="aboutP2">
-              Nie je to len tyčinka. Je to kombinácia západnej biochémie a tisícročnej filozofie TČM, ktorá vníma trávenie ako stred tela a zdroj životnej energie Qi.
-            </p>
-            <p data-i18n="aboutP3">
-              Tento unikátny produkt spája silu polyfenolov, resveratrolu, prebiotickej vlákniny a kvalitného hrachového proteínu s múdrosťou TČM, čím pomáha vytvárať ideálne podmienky pre zdravšie, ľahšie a vitálnejšie trávenie.
-            </p>
+      <div class="product-grid">
+        <article class="product reveal">
+          <div class="product__media"><img src="assets/yummi-cacao-cut.png" alt="Redox Bite YUMMI CACAO" loading="lazy"></div>
+          <div class="product__body">
+            <h3>REDOX BITE YUMMI CACAO</h3>
+            <p data-i18n="p.cacao">Kakao novej generácie s pravou vanilkou, bez pridaného cukru a s merateľným záporným ORP. Do nápojov, kaší aj na pečenie. 100 g.</p>
+            <ul><li data-i18n="tag.nosugar">Bez pridaného cukru</li><li>Vegan</li><li data-i18n="tag.orp">Záporné ORP</li></ul>
+            <div class="product__foot"><span class="price"><span class="price__int">34</span><span class="price__dec">,00</span><span class="price__cur">€</span></span><div class="product__actions"><a class="btn btn--small btn--ghost" href="https://www.zeozoe.sk/produkt/redox-bite-yummi-cacao-vanilka/#tab-title-description" target="_blank" rel="noopener noreferrer" data-i18n="shop.info">Info</a><a class="btn btn--small" href="https://www.zeozoe.sk/produkt/redox-bite-yummi-cacao-vanilka/" target="_blank" rel="noopener noreferrer" data-i18n="shop.buy">Kúpiť</a></div></div>
           </div>
-          <div class="about-card">
-            <div class="checker-bg"></div>
-            <div class="about-card-content">
-              <h3 data-i18n="aboutCardTitle">Čo je Redox technológia?</h3>
-              <p data-i18n="aboutCardP1">
-                ORP (oxidačno-redukčný potenciál) vyjadruje schopnosť látky odovzdávať elektróny — teda energiu. Čím je hodnota nižšia (záporná), tým viac energie môže látka odovzdať.
-              </p>
-              <p data-i18n="aboutCardP2">
-                Vďaka špeciálnej fotónovej a frekvenčnej úprave majú zložky upravenú štruktúru, ktorú telo dokáže okamžite absorbovať a premeniť na čistú vitalitu a energiu.
-              </p>
-              <p class="credit" data-i18n-html="aboutCredit">Registrovaná značka <strong>ZEOZOE®</strong> &middot; Vyrobené na Slovensku</p>
-            </div>
+        </article>
+        <article class="product reveal">
+          <div class="product__media"><img src="assets/yummi-cacao-orange-cut.png" alt="Redox Bite YUMMI CACAO Pomaranč" loading="lazy"></div>
+          <div class="product__body">
+            <h3>REDOX BITE YUMMI CACAO Pomaranč</h3>
+            <p data-i18n="p.cacaoOrange">Prémiová kakaová zmes s pomarančom, pravou vanilkou a bez pridaného cukru. Na horúce kakao, smoothie, jogurt, tvaroh aj pečenie. 100 g.</p>
+            <ul><li data-i18n="tag.nosugar">Bez pridaného cukru</li><li>Vegan</li><li data-i18n="tag.orange">Pomaranč</li></ul>
+            <div class="product__foot"><span class="price"><span class="price__int">36</span><span class="price__dec">,00</span><span class="price__cur">€</span></span><div class="product__actions"><a class="btn btn--small btn--ghost" href="https://www.zeozoe.sk/produkt/redox-bite-yummi-cacao-pomaranc-s-volnymi-elektronmi/#tab-title-description" target="_blank" rel="noopener noreferrer" data-i18n="shop.info">Info</a><a class="btn btn--small" href="https://www.zeozoe.sk/produkt/redox-bite-yummi-cacao-pomaranc-s-volnymi-elektronmi/" target="_blank" rel="noopener noreferrer" data-i18n="shop.buy">Kúpiť</a></div></div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-dark" id="products">
-      <div class="container">
-        <p class="section-label" data-i18n="productsLabel">Produkty</p>
-        <h2 class="section-title" data-i18n-html="productsTitle">Redox Bite by <span class="highlight">ZEOZOE</span></h2>
-        <p class="section-intro" data-i18n="productsIntro">YUMMI CACAO, Berry Digest, LIGHT-UP voda, magnézium, polyfenoly a ďalšie výrobky so záporným ORP.</p>
-        <div class="product-grid">
-          <article class="product-card">
-            <span class="product-badge" data-i18n="badgeNew">Novinka</span>
-            <div class="product-image-wrap product-image-wrap--contain product-image-wrap--cream">
-              <img src="assets/yummi-cacao-classic-front.jpg?v=5" alt="REDOX BITE YUMMI CACAO v béžovom doypack balení 100 g" class="product-image" loading="lazy" data-i18n-alt="ycFrontAlt">
-            </div>
-            <h3 data-i18n="ycCardTitle">REDOX BITE YUMMI CACAO</h3>
-            <p class="product-desc" data-i18n="ycCardDesc">Kakao novej generácie s pravou vanilkou, bez pridaného cukru a s merateľným záporným ORP. Do nápojov, kaší aj na pečenie. 100 g.</p>
-            <ul class="product-tags">
-              <li data-i18n="cacaoTagSugar">Bez pridaného cukru</li>
-              <li data-i18n="cacaoTagVegan">Vegan</li>
-              <li data-i18n="cacaoTagOrp">Záporné ORP</li>
-            </ul>
-            <p class="product-price">34,00 €</p>
-            <a href="yummi-cacao-kakao-bez-pridaneho-cukru/" class="btn btn-primary" data-i18n="cacaoCardBtn">Zistiť viac</a>
-          </article>
-          <article class="product-card">
-            <span class="product-badge" data-i18n="badgeNew">Novinka</span>
-            <div class="product-image-wrap product-image-wrap--contain">
-              <img src="assets/yummi-cacao-pomaranc-front.jpg?v=5" alt="REDOX BITE YUMMI CACAO s pomarančom v čiernom doypack balení 100 g" class="product-image" loading="lazy" data-i18n-alt="cacaoFrontAlt">
-            </div>
-            <h3 data-i18n="cacaoCardTitle">REDOX BITE YUMMI CACAO Pomaranč</h3>
-            <p class="product-desc" data-i18n="cacaoCardDesc">Prémiová kakaová zmes s pomarančom, pravou vanilkou a bez pridaného cukru. Na horúce kakao, smoothie, jogurt, tvaroh aj pečenie. 100 g.</p>
-            <ul class="product-tags">
-              <li data-i18n="cacaoTagSugar">Bez pridaného cukru</li>
-              <li data-i18n="cacaoTagVegan">Vegan</li>
-              <li data-i18n="cacaoTagOrange">Pomaranč</li>
-            </ul>
-            <p class="product-price">36,00 €</p>
-            <a href="yummi-cacao-pomaranc-kakao-bez-pridaneho-cukru/" class="btn btn-primary" data-i18n="cacaoCardBtn">Zistiť viac</a>
-          </article>
-          <article class="product-card">
-            <span class="product-badge" data-i18n="badgeNew">Novinka</span>
-            <div class="product-image-wrap product-image-wrap--contain">
-              <img src="assets/berry-digest-single-30mv.jpg?v=2" alt="REDOX BITE Berry Digest" class="product-image" loading="lazy">
-            </div>
+        </article>
+        <article class="product product--featured reveal">
+          <span class="badge" data-i18n="badge.new">Novinka</span>
+          <div class="product__media"><img src="assets/berry-digest-dark-cut.png" alt="Redox Bite Berry Digest" loading="lazy"></div>
+          <div class="product__body">
             <h3>REDOX BITE Berry Digest</h3>
-            <p class="product-desc" data-i18n="productSingleDesc">Funkčná redoxná tyčinka — 1 × 40 g. Podporuje bunkovú energiu a rovnováhu trávenia vďaka zápornému ORP –30 mV.</p>
-            <ul class="product-tags">
-              <li data-i18n="tagEnergy">Energia</li>
-              <li data-i18n="tagDigest">Trávenie</li>
-              <li data-i18n="tagNatural">Prírodné</li>
-            </ul>
-            <p class="product-price">4,90 €</p>
-            <a href="https://www.zeozoe.sk/produkt/redox-bite-berry-digest/" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="btnBuyZeozoe">Kúpiť na ZEOZOE</a>
-          </article>
-          <article class="product-card product-card-featured">
-            <span class="product-badge" data-i18n="badgeNew">Novinka</span>
-            <div class="product-image-wrap product-image-wrap--contain">
-              <img src="assets/berry-digest-pack-30mv.jpg?v=2" alt="REDOX BITE Berry Digest výhodné balenie 30 tyčiniek" class="product-image" loading="lazy" data-i18n-alt="productPackAlt">
-            </div>
-            <h3 data-i18n="productPackTitle">REDOX BITE Berry Digest — výhodné balenie</h3>
-            <p class="product-desc" data-i18n="productPackDesc">30 funkčných tyčiniek (30 × 40 g) so záporným ORP –30 mV. Ideálne na kompletnú 14-dňovú kúru reštartu trávenia.</p>
-            <ul class="product-tags">
-              <li data-i18n="tagBars">30 tyčiniek</li>
-              <li data-i18n="tagPack">Výhodné balenie</li>
-              <li data-i18n="tagCure">14-dňová kúra</li>
-            </ul>
-            <p class="product-price">117,00 €</p>
-            <a href="https://www.zeozoe.sk/produkt/redox-bite-berry-digest-vyhodne-balenie-30tyciniek/" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="btnBuyZeozoe">Kúpiť na ZEOZOE</a>
-          </article>
-          <article class="product-card">
-            <span class="product-badge" data-i18n="badgeNew">Novinka</span>
-            <div class="product-image-wrap product-image-wrap--contain">
-              <img src="assets/light-up-water.jpg?v=2" alt="REDOX BITE LIGHT-UP pitná voda 0,5 l so záporným ORP" class="product-image" loading="lazy" data-i18n-alt="luWaterAlt">
-            </div>
-            <h3 data-i18n="luWaterTitle">REDOX BITE LIGHT-UP — voda 0,5 l</h3>
-            <p class="product-desc" data-i18n="luWaterDesc">Pitná voda zo slovenského prameňa Bystrina v skle, ORP približne −10 mV. Rozbor z akreditovaného laboratória na etikete.</p>
-            <ul class="product-tags">
-              <li data-i18n="tagOrpNeg">Záporné ORP</li>
-              <li data-i18n="tagGlass">Sklo 0,5 l</li>
-              <li data-i18n="tagSk">Slovensko</li>
-            </ul>
-            <p class="product-price">4,90 €</p>
-            <a href="https://www.zeozoe.sk/produkt/redox-bite-light-up-pitna-voda-0-5-l/" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="btnBuyZeozoe">Kúpiť na ZEOZOE</a>
-          </article>
-          <article class="product-card">
-            <span class="product-badge" data-i18n="badgeNew">Novinka</span>
-            <div class="product-image-wrap product-image-wrap--contain">
-              <img src="assets/light-up-drops.jpg?v=2" alt="REDOX BITE LIGHT-UP DROPS koncentrát 60 ml" class="product-image" loading="lazy" data-i18n-alt="luDropsAlt">
-            </div>
-            <h3 data-i18n="luDropsTitle">REDOX BITE LIGHT-UP DROPS</h3>
-            <p class="product-desc" data-i18n="luDropsDesc">Koncentrát na prípravu pitnej vody so záporným ORP. 30 kvapiek do 500 ml — balenie 60 ml vystačí asi na 20 litrov.</p>
-            <ul class="product-tags">
-              <li data-i18n="tagDrops">60 ml</li>
-              <li data-i18n="tagOrpNeg">Záporné ORP</li>
-              <li data-i18n="tagSk">Slovensko</li>
-            </ul>
-            <p class="product-price">48,00 €</p>
-            <a href="https://www.zeozoe.sk/produkt/redox-bite-light-up-drops-60-ml/" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="btnBuyZeozoe">Kúpiť na ZEOZOE</a>
-          </article>
-          <article class="product-card">
-            <span class="product-badge" data-i18n="badgeNew">Novinka</span>
-            <div class="product-image-wrap product-image-wrap--contain">
-              <img src="assets/magnezium-grep.jpg?v=2" alt="REDOX BITE Magnézium Grep so záporným ORP" class="product-image" loading="lazy" data-i18n-alt="mgGrepAlt">
-            </div>
-            <h3 data-i18n="mgGrepTitle">REDOX BITE Magnézium Grep</h3>
-            <p class="product-desc" data-i18n="mgGrepDesc">Horčík v prášku bez sladidiel, 120 mg v odmerke (96 % RVH denne). Čerstvý nápoj so záporným ORP. 194 g · 30 dávok.</p>
-            <ul class="product-tags">
-              <li data-i18n="tagMg">Horčík</li>
-              <li data-i18n="tagGrep">Grep</li>
-              <li data-i18n="tagOrpNeg">Záporné ORP</li>
-            </ul>
-            <p class="product-price">107,00 €</p>
-            <a href="https://www.zeozoe.sk/produkt/redox-bite-magnezium-grep/" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="btnBuyZeozoe">Kúpiť na ZEOZOE</a>
-          </article>
-          <article class="product-card">
-            <span class="product-badge" data-i18n="badgeNew">Novinka</span>
-            <div class="product-image-wrap product-image-wrap--contain">
-              <img src="assets/magnezium-malina.jpg?v=2" alt="REDOX BITE Magnézium Malina so záporným ORP" class="product-image" loading="lazy" data-i18n-alt="mgMalinaAlt">
-            </div>
-            <h3 data-i18n="mgMalinaTitle">REDOX BITE Magnézium Malina</h3>
-            <p class="product-desc" data-i18n="mgMalinaDesc">Horčík v prášku bez sladidiel, 119 mg v odmerke (96 % RVH denne). Čerstvý nápoj so záporným ORP. 185 g · 30 dávok.</p>
-            <ul class="product-tags">
-              <li data-i18n="tagMg">Horčík</li>
-              <li data-i18n="tagRaspberry">Malina</li>
-              <li data-i18n="tagOrpNeg">Záporné ORP</li>
-            </ul>
-            <p class="product-price">107,00 €</p>
-            <a href="https://www.zeozoe.sk/produkt/redox-bite-magnezium-malina/" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="btnBuyZeozoe">Kúpiť na ZEOZOE</a>
-          </article>
-          <article class="product-card">
-            <span class="product-badge" data-i18n="badgeNew">Novinka</span>
-            <div class="product-image-wrap product-image-wrap--contain">
-              <img src="assets/polyfenoly-lignany.jpg?v=2" alt="REDOX BITE Polyfenoly a lignany so záporným ORP" class="product-image" loading="lazy" data-i18n-alt="polyAlt">
-            </div>
-            <h3 data-i18n="polyTitle">REDOX BITE Polyfenoly a lignany</h3>
-            <p class="product-desc" data-i18n="polyDesc">Arónia, schizandra a múka z hroznových semien. 200 mg polyfenolov v odmerke, ORP roztoku ≈ −50 mV. 200 g · 40 dávok.</p>
-            <ul class="product-tags">
-              <li data-i18n="tagAronia">Arónia</li>
-              <li data-i18n="tagPoly">Polyfenoly</li>
-              <li data-i18n="tagOrpNeg">Záporné ORP</li>
-            </ul>
-            <p class="product-price">155,00 €</p>
-            <a href="https://www.zeozoe.sk/produkt/redox-bite-polyfenoly-a-lignany/" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="btnBuyZeozoe">Kúpiť na ZEOZOE</a>
-          </article>
-          <article class="product-card">
-            <span class="product-badge" data-i18n="badgeNew">Novinka</span>
-            <div class="product-image-wrap product-image-wrap--contain">
-              <img src="assets/trojkombinacia.jpg?v=2" alt="REDOX BITE Trojkombinácia pestrec, púpava, egyptská rasca" class="product-image" loading="lazy" data-i18n-alt="trioAlt">
-            </div>
-            <h3 data-i18n="trioTitle">REDOX BITE Trojkombinácia</h3>
-            <p class="product-desc" data-i18n="trioDesc">Mletý pestrec mariánsky, koreň púpavy a egyptská rasca — celé byliny, nie extrakty. 130 mg silymarínu v dávke. 200 g.</p>
-            <ul class="product-tags">
-              <li data-i18n="tagHerbs">Byliny</li>
-              <li data-i18n="tagSilymarin">Silymarín</li>
-              <li data-i18n="tagDoses40">40 dávok</li>
-            </ul>
-            <p class="product-price">93,00 €</p>
-            <a href="https://www.zeozoe.sk/produkt/redox-bite-trojkombinacia-pestrec-pupava-egyptska-rasca/" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="btnBuyZeozoe">Kúpiť na ZEOZOE</a>
-          </article>
-          <article class="product-card product-card-featured">
-            <span class="product-badge" data-i18n="badgeSale">Zľava</span>
-            <div class="product-image-wrap product-image-wrap--contain">
-              <img src="assets/orp-balicek.jpg?v=2" alt="ORP balíček REDOX BITE 5 výrobkov" class="product-image" loading="lazy" data-i18n-alt="orpPackAlt">
-            </div>
-            <h3 data-i18n="orpPackTitle">ORP balíček — 5 výrobkov</h3>
-            <p class="product-desc" data-i18n="orpPackDesc">Výhodná ORP kúra: magnézium, polyfenoly, Trojkombinácia, LIGHT-UP DROPS a voda do kúpeľa. 450 € namiesto 508 €.</p>
-            <ul class="product-tags">
-              <li data-i18n="tagBundle5">5 výrobkov</li>
-              <li data-i18n="tagOrpCure">ORP kúra</li>
-              <li data-i18n="tagSale">−58 €</li>
-            </ul>
-            <p class="product-price"><s class="product-price__was">508,00 €</s> 450,00 €</p>
-            <a href="https://www.zeozoe.sk/produkt/orp-balicek-redox-bite/" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="btnBuyZeozoe">Kúpiť na ZEOZOE</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="benefits">
-      <div class="container">
-        <p class="section-label" data-i18n="benefitsLabel">Benefity</p>
-        <h2 class="section-title" data-i18n-html="benefitsTitle">Prečo REDOX BITE <span class="highlight">Berry Digest</span>?</h2>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <h3 data-i18n="feat1Title">Záporné ORP</h3>
-            <p data-i18n="feat1Text">–30 mV pôsobí ako aktívny bunkový dobíjač a znižuje oxidačný stres v tráviacom trakte.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">🌿</div>
-            <h3 data-i18n="feat2Title">Polyfenoly a resveratrol</h3>
-            <p data-i18n="feat2Text">Chránia mikroflóru a podporujú zdravie črevnej sliznice.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">🫐</div>
-            <h3 data-i18n="feat3Title">Prebiotická vláknina</h3>
-            <p data-i18n="feat3Text">Oligofruktóza a prírodná vláknina vyživujú priaznivé črevné baktérie.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">💪</div>
-            <h3 data-i18n="feat4Title">17 % hrachového proteínu</h3>
-            <p data-i18n="feat4Text">Kvalitné rastlinné stavebné kamene bez zaťaženia žalúdka.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">🍃</div>
-            <h3 data-i18n="feat5Title">Bez pridaného cukru</h3>
-            <p data-i18n="feat5Text">Prirodzenú sladkosť tvorí datľová pasta a lyofilizované maliny. Bez umelých farbív a syntetických aróm.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon">🌱</div>
-            <h3 data-i18n="feat6Title">Vegánske zloženie</h3>
-            <p data-i18n="feat6Text">Vhodné pre rastlinný životný štýl. Vyrobené na Slovensku s inovatívnou redox technológiou.</p>
-          </article>
-        </div>
-
-        <div class="benefits-list">
-          <h3 data-i18n="benefitsMainTitle">Hlavné benefity</h3>
-          <ul>
-            <li data-i18n="ben1">Podporuje efektívne trávenie a vstrebávanie živín</li>
-            <li data-i18n="ben2">Zmierňuje pocit nafukovania a ťažoby</li>
-            <li data-i18n="ben3">Prebúdza metabolizmus a vnútornú vitalitu</li>
-            <li data-i18n="ben4">Chráni črevnú mikroflóru vďaka polyfenolovému štítu</li>
-            <li data-i18n="ben5">Dodáva stabilnú energiu bez výkyvov hladiny cukru</li>
-            <li data-i18n="ben6">Svieža chuť malín — zdravé potešenie bez výčitiek</li>
-            <li data-i18n="ben7">Pomáha obnoviť rovnováhu trávenia a premeniť jedlo na energiu Qi, nie na únavu</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-dark" id="ingredients">
-      <div class="container">
-        <p class="section-label" data-i18n="ingLabel">Zloženie a použitie</p>
-        <h2 class="section-title" data-i18n-html="ingTitle">Čo je vo vnútri a <span class="highlight">ako používať</span></h2>
-        <div class="formula-layout">
-          <div class="ingredients-block">
-            <h3 data-i18n="ingHeading">Zloženie</h3>
-            <p class="ingredients-text" data-i18n="ingText">
-              Datľová pasta 30 %, oligofruktóza (vláknina), hrachový proteín 17 %, pražená kešu pasta 13 %, kúsky kešu 5,5 %, polyfenolový extrakt, resveratrol, kúsky lyofilizovaných malín 3,3 %, slnečnicové semienka, tekvicové semienka, kakaové maslo, prírodná malinová aróma, antioxidant: extrakt bohatý na tokoferoly.
-            </p>
-            <p class="ingredients-note" data-i18n-html="ingAllergens">
-              <strong>Alergény:</strong> Môže obsahovať mlieko, sóju, arašidy a iné orechy. Môže obsahovať malé kúsky kôstok a škrupín.
-            </p>
-            <p class="ingredients-note disclaimer" data-i18n="ingDisclaimer">
-              Doplnok stravy nie je náhradou vyváženej a pestrej stravy ani zdravého životného štýlu. Neprekračujte odporúčanú dennú dávku. Uchovávajte mimo dosahu detí. Ak užívate lieky alebo trpíte zdravotnými ťažkosťami, pred použitím sa poraďte s lekárom. Informácie vychádzajú z tradičného používania prírodných zložiek a zásad TČM — nejde o lekárske tvrdenia.
-            </p>
+            <p data-i18n="p.bar">Funkčná redoxná tyčinka — 1 × 40 g. Podporuje bunkovú energiu a rovnováhu trávenia vďaka zápornému ORP –30 mV.</p>
+            <ul><li data-i18n="tag.energy">Energia</li><li data-i18n="tag.digest">Trávenie</li><li data-i18n="tag.natural">Prírodné</li></ul>
+            <div class="product__foot"><span class="price"><span class="price__int">4</span><span class="price__dec">,90</span><span class="price__cur">€</span></span><div class="product__actions"><a class="btn btn--small btn--ghost" href="https://www.zeozoe.sk/produkt/redox-bite-berry-digest/#tab-title-description" target="_blank" rel="noopener noreferrer" data-i18n="shop.info">Info</a><a class="btn btn--small" href="https://www.zeozoe.sk/produkt/redox-bite-berry-digest/" target="_blank" rel="noopener noreferrer" data-i18n="shop.buy">Kúpiť</a></div></div>
           </div>
-          <div class="usage-block">
-            <h3 data-i18n="usageTitle">14-dňová kúra reštartu trávenia</h3>
-            <ul class="usage-steps">
-              <li data-i18n-html="usage1"><strong>Dávka:</strong> 1 až 2 tyčinky denne</li>
-              <li data-i18n-html="usage2"><strong>Kedy:</strong> Ideálne ako dopoludňajšia desiata alebo olovrant medzi jedlami</li>
-              <li data-i18n-html="usage3"><strong>Tip:</strong> Tyčinku zapíjajte vlažnou vodou alebo teplým čajom — podporíte oheň trávenia podľa zásad TČM</li>
-              <li data-i18n-html="usage4"><strong>Prvých 14 dní:</strong> Obmedzte studené a surové nápoje pre maximálnu podporu trávenia</li>
-            </ul>
-            <div class="formula-visual">
-              <div class="molecule-ring">
-                <span class="node"></span>
-                <span class="node"></span>
-                <span class="node"></span>
-                <span class="node"></span>
-                <span class="node"></span>
-                <span class="node"></span>
-              </div>
-              <p data-i18n="usageFooter">Odovzdávanie elektrónov. Prirodzená vitalita.</p>
+        </article>
+        <article class="product reveal">
+          <div class="product__media"><img src="assets/berry-digest-pack-cut.png" alt="Redox Bite Berry Digest balenie" loading="lazy"></div>
+          <div class="product__body">
+            <h3 data-i18n="p.packTitle">REDOX BITE Berry Digest — výhodné balenie</h3>
+            <p data-i18n="p.pack">30 funkčných tyčiniek (30 × 40 g) so záporným ORP –30 mV. Ideálne na kompletnú 14-dňovú kúru reštartu trávenia.</p>
+            <ul><li data-i18n="tag.30">30 tyčiniek</li><li data-i18n="tag.deal">Výhodné balenie</li><li data-i18n="tag.cure">14-dňová kúra</li></ul>
+            <div class="product__foot"><span class="price"><span class="price__int">117</span><span class="price__dec">,00</span><span class="price__cur">€</span></span><div class="product__actions"><a class="btn btn--small btn--ghost" href="https://www.zeozoe.sk/produkt/redox-bite-berry-digest-vyhodne-balenie-30tyciniek/#tab-title-description" target="_blank" rel="noopener noreferrer" data-i18n="shop.info">Info</a><a class="btn btn--small" href="https://www.zeozoe.sk/produkt/redox-bite-berry-digest-vyhodne-balenie-30tyciniek/" target="_blank" rel="noopener noreferrer" data-i18n="shop.buy">Kúpiť</a></div></div>
+          </div>
+        </article>
+        <article class="product reveal">
+          <div class="product__media"><img src="assets/light-up-water-cut.png" alt="Redox Bite LIGHT-UP voda" loading="lazy"></div>
+          <div class="product__body">
+            <h3 data-i18n="p.waterTitle">REDOX BITE LIGHT-UP — voda 0,5 l</h3>
+            <p data-i18n="p.water">Pitná voda zo slovenského prameňa Bystrina v skle, ORP približne −10 mV. Rozbor z akreditovaného laboratória na etikete.</p>
+            <ul><li data-i18n="tag.orp">Záporné ORP</li><li>Sklo 0,5 l</li><li data-i18n="tag.sk">Slovensko</li></ul>
+            <div class="product__foot"><span class="price"><span class="price__int">4</span><span class="price__dec">,90</span><span class="price__cur">€</span></span><div class="product__actions"><a class="btn btn--small btn--ghost" href="https://www.zeozoe.sk/produkt/redox-bite-light-up-pitna-voda-0-5-l/#tab-title-description" target="_blank" rel="noopener noreferrer" data-i18n="shop.info">Info</a><a class="btn btn--small" href="https://www.zeozoe.sk/produkt/redox-bite-light-up-pitna-voda-0-5-l/" target="_blank" rel="noopener noreferrer" data-i18n="shop.buy">Kúpiť</a></div></div>
+          </div>
+        </article>
+        <article class="product reveal">
+          <div class="product__media"><img src="assets/light-up-drops-cut.png" alt="Redox Bite LIGHT-UP DROPS" loading="lazy"></div>
+          <div class="product__body">
+            <h3>REDOX BITE LIGHT-UP DROPS</h3>
+            <p data-i18n="p.drops">Koncentrát na prípravu pitnej vody so záporným ORP. 30 kvapiek do 500 ml — balenie 60 ml vystačí asi na 20 litrov.</p>
+            <ul><li>60 ml</li><li data-i18n="tag.orp">Záporné ORP</li><li data-i18n="tag.sk">Slovensko</li></ul>
+            <div class="product__foot"><span class="price"><span class="price__int">48</span><span class="price__dec">,00</span><span class="price__cur">€</span></span><div class="product__actions"><a class="btn btn--small btn--ghost" href="https://www.zeozoe.sk/produkt/redox-bite-light-up-drops-60-ml/#tab-title-description" target="_blank" rel="noopener noreferrer" data-i18n="shop.info">Info</a><a class="btn btn--small" href="https://www.zeozoe.sk/produkt/redox-bite-light-up-drops-60-ml/" target="_blank" rel="noopener noreferrer" data-i18n="shop.buy">Kúpiť</a></div></div>
+          </div>
+        </article>
+        <article class="product reveal">
+          <div class="product__media"><img src="assets/magnezium-grep-cut.png" alt="Redox Bite Magnézium Grep" loading="lazy"></div>
+          <div class="product__body">
+            <h3 data-i18n="p.mgGrepTitle">REDOX BITE Magnézium Grep</h3>
+            <p data-i18n="p.mgGrep">Horčík v prášku bez sladidiel, 120 mg v odmerke (96 % RVH denne). Čerstvý nápoj so záporným ORP. 194 g · 30 dávok.</p>
+            <ul><li data-i18n="tag.mg">Horčík</li><li>Grep</li><li data-i18n="tag.orp">Záporné ORP</li></ul>
+            <div class="product__foot"><span class="price"><span class="price__int">107</span><span class="price__dec">,00</span><span class="price__cur">€</span></span><div class="product__actions"><a class="btn btn--small btn--ghost" href="https://www.zeozoe.sk/produkt/redox-bite-magnezium-grep/#tab-title-description" target="_blank" rel="noopener noreferrer" data-i18n="shop.info">Info</a><a class="btn btn--small" href="https://www.zeozoe.sk/produkt/redox-bite-magnezium-grep/" target="_blank" rel="noopener noreferrer" data-i18n="shop.buy">Kúpiť</a></div></div>
+          </div>
+        </article>
+        <article class="product reveal">
+          <div class="product__media"><img src="assets/magnezium-malina-cut.png" alt="Redox Bite Magnézium Malina" loading="lazy"></div>
+          <div class="product__body">
+            <h3 data-i18n="p.mgMalTitle">REDOX BITE Magnézium Malina</h3>
+            <p data-i18n="p.mgMal">Horčík v prášku bez sladidiel, 119 mg v odmerke (96 % RVH denne). Čerstvý nápoj so záporným ORP. 185 g · 30 dávok.</p>
+            <ul><li data-i18n="tag.mg">Horčík</li><li data-i18n="tag.rasp">Malina</li><li data-i18n="tag.orp">Záporné ORP</li></ul>
+            <div class="product__foot"><span class="price"><span class="price__int">107</span><span class="price__dec">,00</span><span class="price__cur">€</span></span><div class="product__actions"><a class="btn btn--small btn--ghost" href="https://www.zeozoe.sk/produkt/redox-bite-magnezium-malina/#tab-title-description" target="_blank" rel="noopener noreferrer" data-i18n="shop.info">Info</a><a class="btn btn--small" href="https://www.zeozoe.sk/produkt/redox-bite-magnezium-malina/" target="_blank" rel="noopener noreferrer" data-i18n="shop.buy">Kúpiť</a></div></div>
+          </div>
+        </article>
+        <article class="product reveal">
+          <div class="product__media"><img src="assets/polyfenoly-cut.png" alt="Redox Bite Polyfenoly a lignany" loading="lazy"></div>
+          <div class="product__body">
+            <h3 data-i18n="p.polyTitle">REDOX BITE Polyfenoly a lignany</h3>
+            <p data-i18n="p.poly">Arónia, schizandra a múka z hroznových semien. 200 mg polyfenolov v odmerke, ORP roztoku ≈ −50 mV. 200 g · 40 dávok.</p>
+            <ul><li data-i18n="tag.aronia">Arónia</li><li data-i18n="tag.poly">Polyfenoly</li><li data-i18n="tag.orp">Záporné ORP</li></ul>
+            <div class="product__foot"><span class="price"><span class="price__int">155</span><span class="price__dec">,00</span><span class="price__cur">€</span></span><div class="product__actions"><a class="btn btn--small btn--ghost" href="https://www.zeozoe.sk/produkt/redox-bite-polyfenoly-a-lignany/#tab-title-description" target="_blank" rel="noopener noreferrer" data-i18n="shop.info">Info</a><a class="btn btn--small" href="https://www.zeozoe.sk/produkt/redox-bite-polyfenoly-a-lignany/" target="_blank" rel="noopener noreferrer" data-i18n="shop.buy">Kúpiť</a></div></div>
+          </div>
+        </article>
+        <article class="product reveal">
+          <div class="product__media"><img src="assets/trojkombinacia-cut.png" alt="Redox Bite Trojkombinácia" loading="lazy"></div>
+          <div class="product__body">
+            <h3 data-i18n="p.tripleTitle">REDOX BITE Trojkombinácia</h3>
+            <p data-i18n="p.triple">Mletý pestrec mariánsky, koreň púpavy a egyptská rasca — celé byliny, nie extrakty. 130 mg silymarínu v dávke. 200 g.</p>
+            <ul><li data-i18n="tag.herbs">Byliny</li><li data-i18n="tag.sily">Silymarín</li><li data-i18n="tag.40">40 dávok</li></ul>
+            <div class="product__foot"><span class="price"><span class="price__int">93</span><span class="price__dec">,00</span><span class="price__cur">€</span></span><div class="product__actions"><a class="btn btn--small btn--ghost" href="https://www.zeozoe.sk/produkt/redox-bite-trojkombinacia-pestrec-pupava-egyptska-rasca/#tab-title-description" target="_blank" rel="noopener noreferrer" data-i18n="shop.info">Info</a><a class="btn btn--small" href="https://www.zeozoe.sk/produkt/redox-bite-trojkombinacia-pestrec-pupava-egyptska-rasca/" target="_blank" rel="noopener noreferrer" data-i18n="shop.buy">Kúpiť</a></div></div>
+          </div>
+        </article>
+        <article class="product product--deal reveal">
+          <div class="product__media"><img src="assets/orp-balicek-cut.png" alt="ORP balíček" loading="lazy"></div>
+          <div class="product__body">
+            <h3 data-i18n="p.bundleTitle">ORP balíček — 5 výrobkov</h3>
+            <p data-i18n="p.bundle">Výhodná ORP kúra: magnézium, polyfenoly, Trojkombinácia, LIGHT-UP DROPS a voda do kúpeľa. 450 € namiesto 508 €.</p>
+            <ul><li data-i18n="tag.5">5 výrobkov</li><li data-i18n="tag.orpcure">ORP kúra</li><li>−58 €</li></ul>
+            <div class="product__foot">
+              <span class="price"><s class="price__old"><span class="price__int">508</span><span class="price__dec">,00</span><span class="price__cur">€</span></s><span class="price__int">450</span><span class="price__dec">,00</span><span class="price__cur">€</span></span>
+              <div class="product__actions"><a class="btn btn--small btn--ghost" href="https://www.zeozoe.sk/produkt/orp-balicek-redox-bite/#tab-title-description" target="_blank" rel="noopener noreferrer" data-i18n="shop.info">Info</a><a class="btn btn--small" href="https://www.zeozoe.sk/produkt/orp-balicek-redox-bite/" target="_blank" rel="noopener noreferrer" data-i18n="shop.buy">Kúpiť</a></div>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <p class="section-label">ZEOZOE</p>
-        <h2 class="section-title" data-i18n-html="trustTitle">Značka, ktorej môžete <span class="highlight">dôverovať</span></h2>
-        <div class="promises-grid">
-          <div class="promise-item" data-i18n="prom1">Certifikovaný výrobca</div>
-          <div class="promise-item" data-i18n="prom2">Vyrobené na Slovensku</div>
-          <div class="promise-item" data-i18n="prom3">Doprava zadarmo od 80 €</div>
-          <div class="promise-item" data-i18n="prom4">Prírodné zloženie</div>
-          <div class="promise-item" data-i18n="prom5">Nový pocit</div>
-          <div class="promise-item" data-i18n="prom6">Netestované na zvieratách</div>
-        </div>
+    <section class="section section--benefits" id="benefity">
+      <div class="section__intro reveal">
+        <p class="eyebrow" data-i18n="nav.benefits">Benefity</p>
+        <h2 data-i18n="benefits.title">Prečo REDOX BITE Berry Digest?</h2>
+      </div>
+      <div class="benefit-grid">
+        <article class="benefit reveal">
+          <h3 data-i18n="b1.t">Záporné ORP</h3>
+          <p data-i18n="b1.p">–30 mV pôsobí ako aktívny bunkový dobíjač a znižuje oxidačný stres v tráviacom trakte.</p>
+        </article>
+        <article class="benefit reveal">
+          <h3 data-i18n="b2.t">Polyfenoly a resveratrol</h3>
+          <p data-i18n="b2.p">Chránia mikroflóru a podporujú zdravie črevnej sliznice.</p>
+        </article>
+        <article class="benefit reveal">
+          <h3 data-i18n="b3.t">Prebiotická vláknina</h3>
+          <p data-i18n="b3.p">Oligofruktóza a prírodná vláknina vyživujú priaznivé črevné baktérie.</p>
+        </article>
+        <article class="benefit reveal">
+          <h3 data-i18n="b4.t">17 % hrachového proteínu</h3>
+          <p data-i18n="b4.p">Kvalitné rastlinné stavebné kamene bez zaťaženia žalúdka.</p>
+        </article>
+        <article class="benefit reveal">
+          <h3 data-i18n="b5.t">Bez pridaného cukru</h3>
+          <p data-i18n="b5.p">Prirodzenú sladkosť tvorí datľová pasta a lyofilizované maliny. Bez umelých farbív a syntetických aróm.</p>
+        </article>
+        <article class="benefit reveal">
+          <h3 data-i18n="b6.t">Vegánske zloženie</h3>
+          <p data-i18n="b6.p">Vhodné pre rastlinný životný štýl. Vyrobené na Slovensku s inovatívnou redox technológiou.</p>
+        </article>
+      </div>
+      <div class="benefits-list reveal">
+        <h3 data-i18n="benefits.main">Hlavné benefity</h3>
+        <ul>
+          <li data-i18n="bl1">Podporuje efektívne trávenie a vstrebávanie živín</li>
+          <li data-i18n="bl2">Zmierňuje pocit nafukovania a ťažoby</li>
+          <li data-i18n="bl3">Prebúdza metabolizmus a vnútornú vitalitu</li>
+          <li data-i18n="bl4">Chráni črevnú mikroflóru vďaka polyfenolovému štítu</li>
+          <li data-i18n="bl5">Dodáva stabilnú energiu bez výkyvov hladiny cukru</li>
+          <li data-i18n="bl6">Svieža chuť malín — zdravé potešenie bez výčitiek</li>
+          <li data-i18n="bl7">Pomáha obnoviť rovnováhu trávenia a premeniť jedlo na energiu Qi, nie na únavu</li>
+        </ul>
       </div>
     </section>
 
-    <section class="section cta-section">
-      <div class="container cta-inner">
-        <h2 data-i18n-html="ctaTitle">Pripravení na <span class="highlight">reštart trávenia</span>?</h2>
-        <p data-i18n="ctaText">Objednajte si REDOX BITE Berry Digest výhradne v oficiálnom obchode ZEOZOE.</p>
-        <a href="https://www.zeozoe.sk/kategoria-produktu/vsetko/redox-bite/" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer" data-i18n="ctaBtn">Nakupovať Redox Bite</a>
+    <section class="section" id="zlozenie">
+      <div class="section__intro reveal">
+        <p class="eyebrow" data-i18n="ing.eyebrow">Zloženie a použitie</p>
+        <h2 data-i18n="ing.title">Čo je vo vnútri a ako používať</h2>
+      </div>
+      <div class="split">
+        <article class="panel reveal">
+          <h3 data-i18n="ing.comp">Zloženie</h3>
+          <p data-i18n="ing.text">
+            Datľová pasta 30 %, oligofruktóza (vláknina), hrachový proteín 17 %, pražená kešu pasta 13 %,
+            kúsky kešu 5,5 %, polyfenolový extrakt, resveratrol, kúsky lyofilizovaných malín 3,3 %,
+            slnečnicové semienka, tekvicové semienka, kakaové maslo, prírodná malinová aróma, antioxidant:
+            extrakt bohatý na tokoferoly.
+          </p>
+          <p class="muted" data-i18n="ing.allergens">
+            Alergény: Môže obsahovať mlieko, sóju, arašidy a iné orechy. Môže obsahovať malé kúsky kôstok a škrupín.
+          </p>
+          <p class="fineprint" data-i18n="ing.legal">
+            Doplnok stravy nie je náhradou vyváženej a pestrej stravy ani zdravého životného štýlu.
+            Neprekračujte odporúčanú dennú dávku. Uchovávajte mimo dosahu detí. Ak užívate lieky alebo trpíte
+            zdravotnými ťažkosťami, pred použitím sa poraďte s lekárom. Informácie vychádzajú z tradičného
+            používania prírodných zložiek a zásad TČM — nejde o lekárske tvrdenia.
+          </p>
+        </article>
+        <article class="panel panel--accent reveal">
+          <h3 data-i18n="cure.title">14-dňová kúra reštartu trávenia</h3>
+          <ol class="cure-list">
+            <li data-i18n="cure.1">Dávka: 1 až 2 tyčinky denne</li>
+            <li data-i18n="cure.2">Kedy: Ideálne ako dopoludňajšia desiata alebo olovrant medzi jedlami</li>
+            <li data-i18n="cure.3">Tip: Tyčinku zapíjajte vlažnou vodou alebo teplým čajom — podporíte oheň trávenia podľa zásad TČM</li>
+            <li data-i18n="cure.4">Prvých 14 dní: Obmedzte studené a surové nápoje pre maximálnu podporu trávenia</li>
+          </ol>
+          <p class="panel__tagline" data-i18n="cure.tag">Odovzdávanie elektrónov. Prirodzená vitalita.</p>
+        </article>
       </div>
     </section>
 
-    <section class="section section-dark" id="contact">
-      <div class="container">
-        <p class="section-label" data-i18n="contactLabel">Kontakt</p>
-        <h2 class="section-title" data-i18n-html="contactTitle">Kontaktujte <span class="highlight">ZEOZOE</span></h2>
-        <div class="contact-grid">
-          <form class="contact-form" id="contactForm">
-            <input type="text" id="name" name="name" placeholder="Vaše meno" required autocomplete="name" data-i18n-placeholder="phName">
-            <input type="email" id="email" name="email" placeholder="E-mailová adresa" required autocomplete="email" data-i18n-placeholder="phEmail">
-            <textarea id="message" name="message" placeholder="Vaša správa..." rows="4" required data-i18n-placeholder="phMessage"></textarea>
-            <button type="submit" class="btn btn-primary" data-i18n="btnSend">Odoslať správu</button>
-            <p class="form-note" id="formNote" hidden data-i18n="formNote">Ďakujeme! Váš e-mailový klient by sa mal otvoriť so správou.</p>
-          </form>
-          <div class="contact-info">
-            <div class="info-block">
-              <h3 data-i18n="phoneLabel">Telefón</h3>
-              <p><a href="tel:+421914600451">+421 914 600 451</a></p>
-              <p class="info-small" data-i18n="phoneHours">Pracovné dni 09:00–16:00</p>
-            </div>
-            <div class="info-block">
-              <h3 data-i18n="emailLabel">E-mail</h3>
-              <p><a href="mailto:info@zeozoe.sk">info@zeozoe.sk</a></p>
-            </div>
-            <div class="info-block">
-              <h3 data-i18n="shopLabel">Obchod</h3>
-              <p><a href="https://www.zeozoe.sk/" target="_blank" rel="noopener noreferrer">www.zeozoe.sk</a></p>
-            </div>
-            <div class="social-links">
-              <a href="https://www.zeozoe.sk/kontakt/" target="_blank" rel="noopener noreferrer" data-i18n="navContact">Kontakt</a>
-              <a href="https://www.zeozoe.sk/obchod/" target="_blank" rel="noopener noreferrer" data-i18n="navShop">Obchod</a>
-              <a href="https://www.zeozoe.sk/blog/" target="_blank" rel="noopener noreferrer">Blog</a>
-            </div>
+    <section class="trust reveal">
+      <h2 data-i18n="trust.title">Značka, ktorej môžete dôverovať</h2>
+      <ul class="trust__list">
+        <li data-i18n="trust.1">Certifikovaný výrobca</li>
+        <li data-i18n="trust.2">Vyrobené na Slovensku</li>
+        <li data-i18n="trust.3">Doprava zadarmo od 80 €</li>
+        <li data-i18n="trust.4">Prírodné zloženie</li>
+        <li data-i18n="trust.5">Nový pocit</li>
+        <li data-i18n="trust.6">Netestované na zvieratách</li>
+      </ul>
+    </section>
+
+    <section class="cta-band reveal">
+      <h2 data-i18n="cta.title">Pripravení na reštart trávenia?</h2>
+      <p data-i18n="cta.lead">Objednajte si REDOX BITE Berry Digest výhradne v oficiálnom obchode ZEOZOE.</p>
+      <a class="btn" href="https://www.zeozoe.sk/kategoria-produktu/vsetko/redox-bite/" target="_blank" rel="noopener noreferrer" data-i18n="cta.btn">Nakupovať Redox Bite</a>
+    </section>
+
+    <section class="section" id="kontakt">
+      <div class="section__intro reveal">
+        <p class="eyebrow" data-i18n="nav.contact">Kontakt</p>
+        <h2 data-i18n="contact.title">Kontaktujte ZEOZOE</h2>
+      </div>
+      <div class="contact-grid">
+        <form class="contact-form reveal" id="contactForm">
+          <label>
+            <span class="sr-only" data-i18n="form.name">Vaše meno</span>
+            <input type="text" name="name" required data-i18n-placeholder="form.name" placeholder="Vaše meno">
+          </label>
+          <label>
+            <span class="sr-only" data-i18n="form.email">E-mailová adresa</span>
+            <input type="email" name="email" required data-i18n-placeholder="form.email" placeholder="E-mailová adresa">
+          </label>
+          <label>
+            <span class="sr-only" data-i18n="form.msg">Vaša správa...</span>
+            <textarea name="message" rows="5" required data-i18n-placeholder="form.msg" placeholder="Vaša správa..."></textarea>
+          </label>
+          <button class="btn" type="submit" data-i18n="form.send">Odoslať správu</button>
+          <p class="form-status" id="formStatus" hidden></p>
+        </form>
+        <aside class="contact-info reveal">
+          <div>
+            <h3 data-i18n="contact.phone">Telefón</h3>
+            <a href="tel:+421914600451">+421 914 600 451</a>
+            <p class="muted" data-i18n="contact.hours">Pracovné dni 09:00–16:00</p>
           </div>
-        </div>
+          <div>
+            <h3 data-i18n="contact.email">E-mail</h3>
+            <a href="mailto:info@zeozoe.sk">info@zeozoe.sk</a>
+          </div>
+          <div>
+            <h3 data-i18n="contact.shop">Obchod</h3>
+            <a href="https://www.zeozoe.sk" target="_blank" rel="noopener noreferrer">www.zeozoe.sk</a>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
 
-  <div class="bottom-mark" aria-hidden="true">
-    <img src="assets/logo-orbital-match.png?v=4" alt="" width="140" height="140" loading="lazy">
-  </div>
-
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/logo-red.png" alt="" width="36" height="36">
-        <span><span class="text-redox">REDOX</span> <span class="text-bite">BITE</span></span>
-      </div>
-      <p class="footer-credit" data-i18n-html="footerCredit">by ZEOZOE® &middot; Vyrobené na Slovensku &middot; &copy; 2026</p>
-    </div>
+    <p>by ZEOZOE® · Vyrobené na Slovensku · © 2026 · www.zeozoe.sk</p>
+    <nav aria-label="Pätička">
+      <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+      <a href="#obchod" data-i18n="nav.shop">Obchod</a>
+    </nav>
   </footer>
 
-  <script src="js/i18n.js?v=4"></script>
-  <script src="js/main.js?v=7"></script>
+  <script src="main.js"></script>
 </body>
 </html>
