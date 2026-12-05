@@ -1,4 +1,1 @@
-﻿User-agent: *
-Allow: /
-
-Sitemap: https://redoxbite.com/sitemap.xml
+User-agent: * Allow: /  Sitemap: https://redoxbite.com/sitemap.xml 
